@@ -49,4 +49,15 @@ async function create(req, res) {
   const resource = await service.create(req.valid.body)
   res.status(201).location(`/resources/${resource.id}`).json({data: resource})
 }
+
+
+
+
+async function getOne(req, res) {
+  const resource = await service.getById(req.valid.params.id)
+  res.json({data: resource})
+}
+async function list(req,res) {
+  res.json(await service.list(req.valid.query))
+}
 module.exports = {create}
